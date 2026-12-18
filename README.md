@@ -1,6 +1,5 @@
-# Rehabilitation-Exercises-Recognition-using-Computer-Vision
-This Repository is for Image Processing Project . It is Rehabilitation Exercises Recognition using Computer Vision and Deep Learning . The exercises are taken from NinaPro dataset's exercises but we collected our own data . 
-Rehabilitation Exercises Recognition Using Computer Vision and Deep Learning
+# Rehabilitation Exercises Recognition Using Computer Vision and Deep Learning
+
 1. Project Overview
 
 This project was developed as part of the Image Processing course. It aims to recognize hand rehabilitation exercises using Computer Vision and Deep Learning.
