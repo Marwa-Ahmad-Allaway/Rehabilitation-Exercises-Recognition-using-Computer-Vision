@@ -72,7 +72,7 @@ Although NinaPro DB1 defines additional movements, we selected a subset based on
 
 The dataset can be extended in the future by collecting data from more participants and adding more exercises based on the NinaPro DB1 movement definitions.
 
-### Dataset Organization :
+### Dataset Organization
 
 Each participant has a separate folder, and each recorded clip is stored as a NumPy file.
 
@@ -709,26 +709,45 @@ Several improvements can be considered in future development:
 
 Follow these commands in order:
 
-```bash
 ### 1. Install dependencies
+
+```bash
 pip install -r requirements.txt
+```
 
 ### 2. Verify the environment and camera
+
+```bash
 python check_setup.py
+```
 
 ### 3. Collect data for the first participant
+
+```bash
 python collect.py --person p01 --exercise A
+```
 
 ### 4. Collect data for the second participant
+
+```bash
 python collect.py --person p02 --exercise A
+```
 
 ### 5. Check the collected dataset
+
+```bash
 python data_summary.py
+```
 
 ### 6. Train the CNN model
+
+```bash
 python train.py
+```
 
 ### 7. Test the model using the webcam
+
+```bash
 python demo.py
 ```
 
