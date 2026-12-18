@@ -1,6 +1,6 @@
 # Rehabilitation Exercises Recognition Using Computer Vision and Deep Learning
 
-1. Project Overview
+## 1. Project Overview
 
 This project was developed as part of the Image Processing course. It aims to recognize hand rehabilitation exercises using Computer Vision and Deep Learning.
 
@@ -10,7 +10,7 @@ The exercises were selected based on the movements defined in the NinaPro DB1 da
 
 The system processes numerical hand features rather than storing video recordings.
 
-2. Dataset Description
+## 2. Dataset Description
 Data Source
 
 The exercises were selected based on the movements defined in the NinaPro DB1 dataset.
@@ -35,7 +35,7 @@ Dataset Organization
 
 Each participant has a separate folder, and each recorded clip is stored as a NumPy file.
 
-text
+`text
 data/
 │
 ├── p01/
@@ -47,13 +47,13 @@ data/
     ├── 00_*.npy
     ├── 01_*.npy
     └── ...
-
+`
 
 Each .npy file contains one processed movement sequence with a shape of (30, 78).
 
 This means that each clip consists of 30 frames, with 78 numerical features extracted from each frame.
 
-3. Technologies and Libraries
+## 3. Technologies and Libraries
 
 The project uses the following technologies:
 
@@ -62,7 +62,8 @@ OpenCV: Capturing and processing webcam frames.
 Google MediaPipe: Detecting and tracking hand landmarks.
 NumPy: Numerical operations and storing extracted features.
 PyTorch: Building and training the deep learning model.
-4. Project Workflow
+
+## 4. Project Workflow
 
 The project follows these steps:
 
@@ -75,7 +76,7 @@ Test the trained model using live webcam recognition.
 
 Users can also skip the data collection and training stages if they want to use the provided pre-trained model.
 
-5. Installation and Setup
+## 5. Installation and Setup
 Step 1: Install Requirements
 
 Before running the project, install all required Python libraries.
@@ -104,11 +105,11 @@ Save the downloaded file in the project directory using the exact filename:
 
 hand_landmarker.task
 
-6. Using the Pre-trained Model or Collecting Your Own Data
+## 6. Using the Pre-trained Model or Collecting Your Own Data
 
 Users can either use the pre-trained model provided with the project or collect their own dataset and train a new model.
 
-Option 1: Use the Provided Pre-trained Model
+### Option 1: Use the Provided Pre-trained Model
 
 The repository provides a pre-trained model checkpoint named model.pt.
 
@@ -124,7 +125,7 @@ Make sure that model.pt, the required libraries, and the MediaPipe hand landmark
 
 Note: The pre-trained model recognizes only the movement classes included in the dataset used during its training.
 
-Option 2: Collect Your Own Dataset (Recommended)
+### Option 2: Collect Your Own Dataset (Recommended)
 
 Although the provided pre-trained model can be used for testing, collecting your own dataset is recommended.
 
@@ -145,7 +146,7 @@ The training process saves the new checkpoint as model.pt, replacing the previou
 
 Important: Back up the provided model.pt before training if you want to keep the original pre-trained model.
 
-7. Setup Verification
+## 7. Setup Verification
 Step 2: Run check_setup.py
 
 Before collecting data, we need to make sure that the environment and webcam are working correctly.
@@ -158,7 +159,7 @@ python check_setup.py
 
 This script performs three main checks:
 
-1. Library Verification
+#### 1. Library Verification
 
 It checks whether the required libraries are installed and prints their versions.
 
@@ -171,7 +172,7 @@ PyTorch
 
 If a library is missing, it displays an error message and suggests installing the requirements again.
 
-2. Hand Model Verification
+#### 2. Hand Model Verification
 
 The script checks whether the MediaPipe Hand Landmarker model exists.
 
@@ -179,7 +180,7 @@ If the model is missing, it attempts to download it.
 
 After that, it creates the hand detector to ensure that the model can be loaded successfully.
 
-3. Webcam Verification
+#### 3. Webcam Verification
 
 The script opens the laptop camera and captures frames for approximately eight seconds.
 
@@ -196,7 +197,7 @@ If the detection rate is above 70%, the setup is considered ready.
 
 Output: Confirmation that the required libraries, hand detection model, and webcam are working.
 
-8. Data Collection
+## 8. Data Collection
 Step 3: Run collect.py
 
 After verifying the setup, the next step is collecting our own dataset.
@@ -220,8 +221,8 @@ Argument	Description
 --exercise	Exercise group: A, B, C, or all.
 --reps	Number of repetitions per movement. Default: 8.
 --camera	Camera index. Default: 0.
-How Data Collection Works
-1. Participant Organization
+## How Data Collection Works
+### 1. Participant Organization
 
 The script creates a separate folder for each participant inside the data directory.
 
@@ -231,19 +232,19 @@ text
 data/p01/
 data/p02/
 
-2. Selecting Movements
+### 2. Selecting Movements
 
 The script loads the movement labels defined in common.py.
 
 It includes the Rest class automatically, even when a specific exercise group is selected.
 
-3. Recording Preparation
+### 3. Recording Preparation
 
 The program displays the movement name and waits for the participant to press SPACE.
 
 The participant then gets one second to prepare before recording starts.
 
-4. Capturing Movement Clips
+### 4. Capturing Movement Clips
 
 The system records each movement for approximately two seconds.
 
@@ -257,13 +258,13 @@ Frames in which the hand is not detected are excluded from the feature sequence.
 
 The program checks that the hand was detected in enough frames before accepting the recording.
 
-5. Feature Resampling
+### 5. Feature Resampling
 
 The recorded features may have different numbers of frames depending on the webcam frame rate.
 
 To make all clips consistent, the system uses interpolation to resample each clip into exactly 30 frames.
 
-6. Saving the Data
+### 6. Saving the Data
 
 The processed sequence is saved as a .npy file inside the participant's folder.
 
@@ -287,7 +288,7 @@ Q	Quit the collection process.
 
 Previously recorded clips are kept, so the collection process can be resumed later.
 
-9. Hand Landmark Detection and Feature Extraction
+## 9. Hand Landmark Detection and Feature Extraction
 Shared Processing: common.py
 
 The common.py file contains shared settings and functions used by the collection, training, and live recognition scripts.
