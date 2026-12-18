@@ -72,7 +72,6 @@ Although NinaPro DB1 defines additional movements, we selected a subset based on
 
 The dataset can be extended in the future by collecting data from more participants and adding more exercises based on the NinaPro DB1 movement definitions.
 
-```markdown
 ### Dataset Organization :
 
 Each participant has a separate folder, and each recorded clip is stored as a NumPy file.
@@ -94,7 +93,6 @@ data/
 Each .npy file contains one processed movement sequence with a shape of (30, 78).
 
 This means that each clip consists of 30 frames, with 78 numerical features extracted from each frame.
-```
 
 ## 4. Technologies and Libraries
 
